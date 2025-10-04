@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neo Task Manager</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Container -->
+    <div class="container relative">
+      <!-- Theme Switcher (kanan atas) -->
+      <div class="absolute top-2 right-2">
+        <div class="dropdown dropdown-end">
+          <label tabindex="0" class="btn btn-sm btn-accent">🎨 Theme</label>
+          <ul
+            tabindex="0"
+            class="dropdown-content menu p-2 shadow bg-base-200 rounded-box w-40"
+          >
+            <li><button onclick="setTheme('light')">🌞 Light</button></li>
+            <li><button onclick="setTheme('dark')">🌙 Dark</button></li>
+            <li>
+              <button onclick="setTheme('cyberpunk')">💾 Cyberpunk</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <header>
+        <h1>Neo Task Manager</h1>
+
+        <!-- Input -->
+        <div class="input-section flex gap-2">
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Add a new task..."
+            class="input input-bordered w-full"
+          />
+          <input id="dateInput" type="date" class="input input-bordered" />
+          <button id="addBtn" class="btn btn-primary">➕ Add</button>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="flex justify-between items-center mt-3">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search tasks..."
+            class="input input-bordered w-full max-w-xs"
+          />
+          <select id="statusFilter" class="select select-bordered ml-2">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+          <button id="deleteAllBtn" class="btn btn-error btn-sm ml-2">
+            🗑 Delete All
+          </button>
+          <button onclick="showHelp()" class="btn btn-info btn-sm ml-2">
+            ❔ Help
+          </button>
+        </div>
+      </header>
+
+      <!-- Progress -->
+      <div class="progress-container mt-4">
+        <progress
+          id="progressBar"
+          class="progress progress-primary w-full"
+          value="0"
+          max="100"
+        ></progress>
+        <p class="text-sm text-center mt-1" id="progressText">0% Completed</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats shadow mb-4 mt-4">
+        <div class="stat">
+          <div class="stat-title">Total</div>
+          <div class="stat-value" id="totalTasks">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Completed</div>
+          <div class="stat-value text-success" id="completedTasks">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Pending</div>
+          <div class="stat-value text-warning" id="pendingTasks">0</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-container">
+        <table class="table table-zebra">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Task</th>
+              <th>Due</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="taskList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <dialog id="editModal" class="modal">
+      <form method="dialog" class="modal-box">
+        <h3 class="font-bold text-lg">✏️ Edit Task</h3>
+        <input
+          type="text"
+          id="editTaskInput"
+          class="input input-bordered w-full my-2"
+        />
+        <input
+          type="date"
+          id="editDateInput"
+          class="input input-bordered w-full my-2"
+        />
+        <div class="modal-action">
+          <button id="saveEditBtn" class="btn btn-primary">Save</button>
+          <button id="cancelEditBtn" class="btn">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Help Modal -->
+    <dialog id="helpModal" class="modal">
+      <form method="dialog" class="modal-box">
+        <h3 class="font-bold text-lg">⌨️ Shortcuts</h3>
+        <p class="py-2"><kbd>Ctrl + N</kbd> Add Task</p>
+        <p class="py-2"><kbd>Ctrl + F</kbd> Focus Search</p>
+        <p class="py-2"><kbd>Ctrl + H</kbd> Open Help</p>
+        <div class="modal-action">
+          <button class="btn">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Footer -->
+    <footer class="mt-6 text-center opacity-70">
+      <p>⚡ by Satria Harimurti</p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
